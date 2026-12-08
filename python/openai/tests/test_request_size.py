@@ -37,9 +37,11 @@ sys.path.append(
     os.path.join(str(Path(__file__).resolve().parent.parent), "openai_frontend")
 )
 
-from frontend.fastapi.middleware.request_size import RequestSizeLimitMiddleware
-from tests.utils import setup_fastapi_app, setup_server
-from utils.utils import HTTP_DEFAULT_MAX_INPUT_SIZE
+from frontend.fastapi.middleware.request_size import (  # noqa: E402
+    RequestSizeLimitMiddleware,
+)
+from tests.utils import setup_fastapi_app, setup_server  # noqa: E402
+from utils.utils import HTTP_DEFAULT_MAX_INPUT_SIZE  # noqa: E402
 
 _MODEL = "mock_llm"
 

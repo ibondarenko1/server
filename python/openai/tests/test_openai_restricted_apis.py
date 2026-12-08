@@ -236,10 +236,10 @@ class TestRestrictedAPIInvalidArguments:
         args = [
             "--model-repository",
             str(
-                Path(__file__).parent / f"test_models"
+                Path(__file__).parent / "test_models"
             ),  # Hardcode to simple models to speed up tests
         ]
-        if type(malformed_api_arg[0]) == list:
+        if isinstance(malformed_api_arg[0], list):
             for api_arg in malformed_api_arg:
                 args.append("--openai-restricted-api")
                 args.extend(api_arg)
@@ -249,7 +249,7 @@ class TestRestrictedAPIInvalidArguments:
 
         # Server should fail to start with malformed arguments
         with pytest.raises((ValueError, Exception)) as exc_info:
-            with OpenAIServer(args) as openai_server:
+            with OpenAIServer(args):
                 pass  # Should not reach here
 
         if expected_error_pattern:
